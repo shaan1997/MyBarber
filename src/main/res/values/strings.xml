@@ -73,12 +73,36 @@
     <string name="reviews_count">%1$d reviews</string>
     <string name="closed">Closed</string>
     <!-- Booking Screen -->
+    <string name="booking_option_title">Select Booking Method</string>
+    <string name="direct_queue_title">Direct Queue</string>
+    <string name="direct_queue_desc">Quick token, auto-assigned barber</string>
+    <string name="select_barber_title">Select Barber</string>
+    <string name="select_barber_desc">Choose from available barbers</string>
+    <string name="select_barber_btn">Choose Barber</string>
+    <string name="select_barber_note_title">Please Note</string>
+    <string name="select_barber_note_msg">Selecting a specific barber may result in a higher token number and longer wait time compared to the Direct Queue.</string>
+    <string name="priority_chair_title">Priority Chair</string>
+    <string name="priority_chair_desc">Reserve a specific time slot</string>
+    <string name="priority_chair_note_title">Priority Reservation Fee</string>
+    <string name="priority_chair_note_msg">An extra charge applies for Priority Chair slot reservations to guarantee your preferred time.</string>
     <string name="select_date">Select date</string>
     <string name="select_time">Select time</string>
+    <string name="queue_token_arrival">Queue token &amp; arrival</string>
+    <string name="queue_token_subtitle">Tokens are assigned in order as customers book. You\'ll receive a token number and a tentative arrival time.</string>
+    <string name="your_token">Your token</string>
+    <string name="assigned_after_booking">Assigned after booking</string>
+    <string name="tentative_arrival_time">Tentative arrival time</string>
+    <string name="tentative_arrival_desc">Arrive around 9:00 AM. A short wait may be needed after you arrive at the salon.</string>
+    <string name="next_customer_example">Next customer example</string>
+    <string name="next_customer_desc">If another customer books after you, they would receive token 2 and a later tentative arrival time.</string>
+    <string name="token_1">1</string>
+    <string name="token_2">Token 2</string>
+    <string name="tentative_arrival_around_915">Tentative arrival: around 9:15 AM</string>
+    <string name="wait_warning_msg">A short wait may be needed after arriving at the salon.</string>
     <string name="select_services">Select Services</string>
     <string name="book">Book</string>
     <string name="book_now">Book Now</string>
-    <string name="book_with">Book with %1$s</string>
+    <string name="book_with">Book your appointment</string>
     <string name="select_your_barber">Select Your Barber</string>
     <!-- Profile Screen -->
     <string name="account_label">Account</string>
@@ -100,17 +124,21 @@
     <string name="barber_label">Barber</string>
     <string name="service_label">Service</string>
     <string name="date_label">Date</string>
-    <string name="time_label">Time</string>
+    <string name="token_label">Token Number</string>
+    <string name="tentative_time_label">Tentative Time</string>
     <string name="price_label">Price</string>
     <string name="view_appointment">View Appointment</string>
     <string name="cancel_booking">Cancel Booking</string>
     <!-- Upcoming Appointment Screen -->
     <string name="upcoming_appointment_title">Upcoming Appointment</string>
     <string name="service_section">Service</string>
-    <string name="date_time_section">Date &amp; Time</string>
+    <string name="date_time_section">Date &amp; Arrival</string>
     <string name="location_section">Location</string>
     <string name="payment_section">Payment</string>
     <string name="edit_appointment">Edit Appointment</string>
     <string name="cancel_appointment">Cancel Appointment</string>
     <string name="barber_role">Barber</string>
+    <string name="live_queue_status">LIVE QUEUE</string>
+    <string name="your_token_number">Your Assigned Token</string>
+    <string name="estimated_arrival_label">Estimated Arrival Time</string>
 </resources>

@@ -11,6 +11,8 @@ import SignUpScreen
 import android.net.Uri
 import android.os.Bundle
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -100,7 +102,8 @@ fun AppNavGraph(
                 barber = args.barber,
                 onBackClick = { navController.popBackStack() },
                 onBookClick = { _ ->
-                    navController.navigate(Screen.SelectBarber)
+                   // navController.navigate(Screen.SelectBarber)
+                    navController.navigate(Screen.Booking(""))
                 }
             )
         }
@@ -109,17 +112,24 @@ fun AppNavGraph(
             SelectBarberScreen(
                 onBackClick = { navController.popBackStack() },
                 onBarberSelected = { barberName ->
-                    navController.navigate(Screen.Booking(barberName))
+                    navController.previousBackStackEntry
+                        ?.savedStateHandle
+                        ?.set("selected_barber_name", barberName)
+                    navController.popBackStack()
                 }
             )
         }
 
         composable<Screen.Booking> { backStackEntry ->
             val args: Screen.Booking = backStackEntry.toRoute()
+            val selectedBarberName by backStackEntry.savedStateHandle
+                .getStateFlow<String?>("selected_barber_name", null)
+                .collectAsState()
             BookingScreen(
-                barberName = args.barberName,
+                barberName = selectedBarberName ?: args.barberName,
                 onBackClick = { navController.popBackStack() },
-                onBookClick = { navController.navigate(Screen.BookingConfirmed) }
+                onBookClick = { navController.navigate(Screen.BookingConfirmed) },
+                onSelectBarberClick = { navController.navigate(Screen.SelectBarber) }
             )
         }
 

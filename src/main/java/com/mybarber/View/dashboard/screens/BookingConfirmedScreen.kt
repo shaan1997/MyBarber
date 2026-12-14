@@ -12,12 +12,12 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.AttachMoney
 import androidx.compose.material.icons.filled.CalendarToday
+import androidx.compose.material.icons.filled.ConfirmationNumber
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -33,7 +33,8 @@ fun BookingConfirmedScreen(
     barberName: String = "Rajeev Sharma",
     serviceName: String = "Classic Haircut",
     date: String = "July 20, 2024",
-    time: String = "2:00 PM",
+    tokenNumber: String = "Token #1",
+    tentativeTime: String = "Around 9:00 AM",
     price: String = "$25",
     onBackClick: () -> Unit,
     onViewAppointmentClick: () -> Unit,
@@ -46,12 +47,17 @@ fun BookingConfirmedScreen(
                     Text(
                         text = stringResource(R.string.booking_confirmed_title),
                         fontWeight = FontWeight.Bold,
-                        fontSize = 20.sp
+                        fontSize = 20.sp,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Back",
+                            tint = MaterialTheme.colorScheme.onSurface
+                        )
                     }
                 }
             )
@@ -77,13 +83,14 @@ fun BookingConfirmedScreen(
                 Text(
                     text = stringResource(R.string.you_are_all_set),
                     fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
                     text = stringResource(R.string.booking_confirmation_msg, barberName, serviceName),
                     fontSize = 16.sp,
-                    color = Color.DarkGray,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     lineHeight = 22.sp
                 )
 
@@ -92,7 +99,8 @@ fun BookingConfirmedScreen(
                 Text(
                     text = stringResource(R.string.appointment_details_label),
                     fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -115,9 +123,14 @@ fun BookingConfirmedScreen(
                     value = date
                 )
                 DetailRow(
+                    iconVector = Icons.Default.ConfirmationNumber,
+                    label = stringResource(R.string.token_label),
+                    value = tokenNumber
+                )
+                DetailRow(
                     iconVector = Icons.Default.AccessTime,
-                    label = stringResource(R.string.time_label),
-                    value = time
+                    label = stringResource(R.string.tentative_time_label),
+                    value = tentativeTime
                 )
                 DetailRow(
                     iconVector = Icons.Default.AttachMoney,
@@ -134,7 +147,10 @@ fun BookingConfirmedScreen(
                         .fillMaxWidth()
                         .height(56.dp),
                     shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFBDD1E6), contentColor = Color(0xFF1E3A5F))
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
                 ) {
                     Text(text = stringResource(R.string.view_appointment), fontWeight = FontWeight.Bold)
                 }
@@ -147,7 +163,10 @@ fun BookingConfirmedScreen(
                         .fillMaxWidth()
                         .height(56.dp),
                     shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF0F2F5), contentColor = Color.Black)
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 ) {
                     Text(text = stringResource(R.string.cancel_booking), fontWeight = FontWeight.Bold)
                 }
@@ -174,7 +193,7 @@ fun DetailRow(
             modifier = Modifier
                 .size(48.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(Color(0xFFF0F2F5)),
+                .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             when {
@@ -191,7 +210,7 @@ fun DetailRow(
                         painter = icon,
                         contentDescription = null,
                         modifier = Modifier.size(24.dp),
-                        tint = Color.Unspecified
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 iconVector != null -> {
@@ -199,15 +218,24 @@ fun DetailRow(
                         imageVector = iconVector,
                         contentDescription = null,
                         modifier = Modifier.size(24.dp),
-                        tint = Color.Black
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
         }
         Spacer(modifier = Modifier.width(16.dp))
         Column {
-            Text(text = label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-            Text(text = value, fontSize = 14.sp, color = Color.Gray)
+            Text(
+                text = label,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = value,
+                fontSize = 14.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
